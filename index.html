@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlassCart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+    min-height:100vh;
+    color:white;
+}
+
+/* Animated Background */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#38bdf8;
+    border-radius:50%;
+    filter:blur(150px);
+    top:-150px;
+    left:-100px;
+    opacity:.4;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:450px;
+    height:450px;
+    background:#8b5cf6;
+    border-radius:50%;
+    filter:blur(150px);
+    bottom:-120px;
+    right:-100px;
+    opacity:.4;
+}
+
+.container{
+    width:95%;
+    max-width:1400px;
+    margin:auto;
+    position:relative;
+    z-index:2;
+}
+
+/* Glass */
+
+.glass{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+
+/* Navbar */
+
+nav{
+    margin-top:20px;
+    padding:15px 30px;
+    border-radius:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+}
+
+.logo span{
+    color:#38bdf8;
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.menu a:hover{
+    color:#38bdf8;
+}
+
+.icons{
+    display:flex;
+    gap:15px;
+    font-size:22px;
+}
+
+/* Hero */
+
+.hero{
+    margin-top:40px;
+    border-radius:30px;
+    padding:60px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:30px;
+}
+
+.hero h1{
+    font-size:55px;
+    line-height:1.2;
+}
+
+.hero p{
+    margin:20px 0;
+    opacity:.8;
+}
+
+.btn{
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    background:#38bdf8;
+    color:white;
+    font-size:16px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+.hero img{
+    width:100%;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* Search */
+
+.search{
+    margin:30px 0;
+    display:flex;
+}
+
+.search input{
+    width:100%;
+    padding:18px;
+    border:none;
+    outline:none;
+    border-radius:20px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    color:white;
+}
+
+/* Categories */
+
+.title{
+    margin:40px 0 20px;
+    font-size:30px;
+}
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+}
+
+.cat{
+    padding:30px;
+    text-align:center;
+    border-radius:20px;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.cat:hover{
+    transform:translateY(-8px);
+}
+
+.cat h3{
+    margin-top:15px;
+}
+
+/* Products */
+
+.products{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    border-radius:25px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.info{
+    padding:20px;
+}
+
+.price{
+    color:#38bdf8;
+    font-size:22px;
+    margin:10px 0;
+}
+
+.buy{
+    width:100%;
+}
+
+/* Banner */
+
+.banner{
+    margin:60px 0;
+    border-radius:25px;
+    padding:50px;
+    text-align:center;
+}
+
+.banner h2{
+    font-size:40px;
+}
+
+.banner p{
+    margin:20px 0;
+}
+
+/* Newsletter */
+
+.news{
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+}
+
+.news input{
+    margin-top:20px;
+    width:70%;
+    max-width:500px;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:50px;
+    background:rgba(255,255,255,.1);
+    color:white;
+}
+
+.news button{
+    margin-top:15px;
+}
+
+/* Footer */
+
+footer{
+    margin:40px 0;
+    text-align:center;
+    opacity:.7;
+}
+
+/* Mobile */
+
+@media(max-width:900px){
+
+.hero{
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:30px;
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+.menu{
+    width:100%;
+    justify-content:center;
+    margin:20px 0;
+}
+
+nav{
+    justify-content:center;
+    gap:15px;
+}
+
+.news input{
+    width:100%;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<nav class="glass">
+<div class="logo">Glass<span>Cart</span></div>
+
+<div class="menu">
+<a href="#">Home</a>
+<a href="#">Shop</a>
+<a href="#">Categories</a>
+<a href="#">Deals</a>
+<a href="#">Contact</a>
+</div>
+
+<div class="icons">
+🛒 ❤️ 👤
+</div>
+</nav>
+
+<div class="hero glass">
+
+<div>
+<h1>Discover Your Perfect Style</h1>
+<p>Premium fashion, gadgets and accessories with modern liquid glass aesthetics.</p>
+<button class="btn">Shop Now</button>
+</div>
+
+<div>
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800" alt="">
+</div>
+
+</div>
+
+<div class="search">
+<input type="text" placeholder="🔍 Search products...">
+</div>
+
+<h2 class="title">Categories</h2>
+
+<div class="categories">
+
+<div class="cat glass">
+<h1>👕</h1>
+<h3>Fashion</h3>
+</div>
+
+<div class="cat glass">
+<h1>💻</h1>
+<h3>Electronics</h3>
+</div>
+
+<div class="cat glass">
+<h1>⌚</h1>
+<h3>Watches</h3>
+</div>
+
+<div class="cat glass">
+<h1>🎧</h1>
+<h3>Audio</h3>
+</div>
+
+</div>
+
+<h2 class="title">Featured Products</h2>
+
+<div class="products">
+
+<div class="card glass">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800">
+<div class="info">
+<h3>Premium Sneakers</h3>
+<div class="price">$89</div>
+<button class="btn buy">Add to Cart</button>
+</div>
+</div>
+
+<div class="card glass">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800">
+<div class="info">
+<h3>Wireless Headphones</h3>
+<div class="price">$149</div>
+<button class="btn buy">Add to Cart</button>
+</div>
+</div>
+
+<div class="card glass">
+<img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=800">
+<div class="info">
+<h3>Luxury Watch</h3>
+<div class="price">$249</div>
+<button class="btn buy">Add to Cart</button>
+</div>
+</div>
+
+<div class="card glass">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800">
+<div class="info">
+<h3>Smart Phone</h3>
+<div class="price">$699</div>
+<button class="btn buy">Add to Cart</button>
+</div>
+</div>
+
+</div>
+
+<div class="banner glass">
+<h2>🔥 Summer Sale</h2>
+<p>Up to 50% OFF on selected collections.</p>
+<button class="btn">Explore Deals</button>
+</div>
+
+<div class="news glass">
+<h2>Subscribe Newsletter</h2>
+<p>Get updates about our latest collections and offers.</p>
+
+<input type="email" placeholder="Enter your email">
+<br>
+<button class="btn">Subscribe</button>
+
+</div>
+
+<footer>
+© 2026 GlassCart. All Rights Reserved.
+</footer>
+
+</div>
+
+<script>
+
+const search=document.querySelector(".search input");
+
+search.addEventListener("focus",()=>{
+    search.style.transform="scale(1.02)";
+});
+
+search.addEventListener("blur",()=>{
+    search.style.transform="scale(1)";
+});
+
+document.querySelectorAll(".btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        btn.innerHTML="✓ Added";
+        setTimeout(()=>{
+            btn.innerHTML=btn.classList.contains("buy")
+            ?"Add to Cart"
+            :btn.innerHTML;
+        },1500);
+    });
+});
+
+</script>
+
+</body>
+</html>
